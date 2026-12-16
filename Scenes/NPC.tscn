@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bdoww2dbiv2x2" path="res://Scripts/npc.gd" id="1_tdvfm"]
 [ext_resource type="Texture2D" uid="uid://broci3hfjmsih" path="res://Assets/Characters/npcs/npcEspecial.png" id="2_fo5tq"]
+[ext_resource type="Texture2D" uid="uid://dg8jaj3823p7b" path="res://Assets/Characters/npcs/Recepcionista.png" id="3_xs5w8"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7fgga"]
 atlas = ExtResource("2_fo5tq")
@@ -66,10 +67,6 @@ region = Rect2(64, 96, 32, 32)
 [sub_resource type="AtlasTexture" id="AtlasTexture_4yurw"]
 atlas = ExtResource("2_fo5tq")
 region = Rect2(96, 96, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_fo5tq"]
-atlas = ExtResource("2_fo5tq")
-region = Rect2(32, 0, 32, 32)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_xhdf6"]
 animations = [{
@@ -143,7 +140,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_fo5tq")
+"texture": ExtResource("3_xs5w8")
 }],
 "loop": 1,
 "name": &"quieto",

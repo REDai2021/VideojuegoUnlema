@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://u3uohamsx4y" path="res://Scenes/Mapa/Puerta.tscn" id="6_42y81"]
 [ext_resource type="PackedScene" uid="uid://bo5acxataio2" path="res://Scenes/NPC.tscn" id="7_j7iiw"]
 [ext_resource type="PackedScene" uid="uid://meny148f28pr" path="res://Scenes/Interfaz/EntrevistaUI.tscn" id="8_b5lkn"]
+[ext_resource type="Texture2D" uid="uid://cwt23pj2sbtlk" path="res://Assets/Characters/npcs/Entrevistador.png" id="10_42y81"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_q55ij"]
 texture = ExtResource("2_b5lkn")
@@ -46,6 +47,17 @@ size = Vector2(5.2000055, 64.799995)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nm6kw"]
 size = Vector2(32, 65.29999)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_er4oo"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_42y81")
+}],
+"loop": 1,
+"name": &"quieto",
+"speed": 5.0
+}]
 
 [node name="Oficina" type="Node2D" unique_id=363228480]
 scale = Vector2(2.5, 2.5)
@@ -114,6 +126,9 @@ position = Vector2(256.4, 222.4)
 nombre_npc = "Entrevistador"
 dialogos = Array[String](["Buenos días, tome asiento.", "Mi nombre es Arthur, la entrevistá constará de 3 preguntas y dependiendo de la valoración que obtengas, pododrás ser contratado."])
 
+[node name="AnimatedSprite2D" parent="NPC_entrevistador" index="0" unique_id=55727294]
+sprite_frames = SubResource("SpriteFrames_er4oo")
+
 [node name="DialogueLayer" type="CanvasLayer" parent="." unique_id=413604497]
 
 [node name="DialogueUI" type="Control" parent="DialogueLayer" unique_id=1004984959]
@@ -171,3 +186,4 @@ vertical_alignment = 1
 
 [editable path="Puerta"]
 [editable path="Puerta2"]
+[editable path="NPC_entrevistador"]
