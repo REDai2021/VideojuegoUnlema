@@ -59,17 +59,53 @@ func mision_1_lista() -> bool:
 			return false
 	return true
 
-func cerrar_mision_1() -> void:
+# --- Puntaje (se revisa al ENTREGAR la hoja de vida; explorar es opcional) ---
+
+const PUNTOS_MAX_LIBRETA := 6        # 3 espacios x 2 puntos cada uno
+const TIPOS_DATO := ["cartel", "folleto", "noticia"]
+
+func puntaje_libreta() -> int:
 	var total := 0
-	for it in items_de_tipo(["cartel", "folleto", "noticia"]):
+	for it in items_de_tipo(TIPOS_DATO):
 		total += it.valor
-	if total >= 6:
+	return total
+
+# Se llama cuando la hoja de vida se entrega. Revisa lo guardado en la libreta,
+# la bloquea (ya no se puede editar) y devuelve todo lo que necesita el recuadro.
+func entregar_hoja_de_vida(puntos_cv: int, max_cv: int) -> Dictionary:
+	var detalle: Array = []
+	for it in items_de_tipo(TIPOS_DATO):
+		detalle.append({"titulo": it.titulo, "valor": it.valor})
+	var puntos_libreta := puntaje_libreta()
+
+	if puntos_libreta >= 6:
 		bonus_hoja_de_vida = 2
-	elif total >= 3:
+	elif puntos_libreta >= 3:
 		bonus_hoja_de_vida = 1
 	else:
 		bonus_hoja_de_vida = 0
+
 	limite_activo = false
 	mision_1_cerrada = true
 	libreta_cambio.emit()
 	mision_1_completada.emit()
+
+	var total := puntos_libreta + puntos_cv
+	var maximo := PUNTOS_MAX_LIBRETA + max_cv
+	var proporcion := float(total) / float(maxi(maximo, 1))
+	var mensaje := "Puntaje bajo: la próxima vez reúne más información y elige las opciones más acordes al perfil."
+	if proporcion >= 0.8:
+		mensaje = "¡Excelente! Llegaste preparado y tu hoja de vida es muy sólida."
+	elif proporcion >= 0.5:
+		mensaje = "Buena base, pero puedes reforzar la información y los resultados."
+
+	return {
+		"detalle_libreta": detalle,
+		"puntos_libreta": puntos_libreta,
+		"max_libreta": PUNTOS_MAX_LIBRETA,
+		"puntos_cv": puntos_cv,
+		"max_cv": max_cv,
+		"total": total,
+		"maximo": maximo,
+		"mensaje": mensaje,
+	}
