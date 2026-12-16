@@ -1,12 +1,8 @@
 [gd_scene format=4 uid="uid://b36khxue4s3fn"]
 
 [ext_resource type="Script" uid="uid://s13uuh2a5xr8" path="res://Scripts/sala.gd" id="1_grvtj"]
-<<<<<<< HEAD
 [ext_resource type="PackedScene" uid="uid://dkaspvkg0ucxw" path="res://Scenes/Interfaz/MinijuegoRespiracion.tscn" id="2_6tt4v"]
 [ext_resource type="TileSet" uid="uid://c2ogeg7qty3ys" path="res://Assets/Entorno/tilesets/TileBase.tres" id="2_jfcxx"]
-=======
-[ext_resource type="TileSet" uid="uid://c2ogeg7qty3ys" path="res://Assets/Entorno/tilesets/tilebase.tres" id="2_jfcxx"]
->>>>>>> bc9c26facea95f4e9ea1e834f618abb32b31a104
 [ext_resource type="Texture2D" uid="uid://chblxir7p17p8" path="res://Assets/Entorno/tilesets/tileset Objetos.png" id="3_ft5ts"]
 [ext_resource type="PackedScene" uid="uid://bfusjjvmogk41" path="res://Scenes/player.tscn" id="3_pih52"]
 [ext_resource type="PackedScene" uid="uid://bgyy8ls1ll46a" path="res://Scenes/Interfaz/Libreta.tscn" id="4_efq0k"]
