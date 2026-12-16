@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://byx30auug6nxe"]
 
 [ext_resource type="Script" uid="uid://bdnyf0b14i7ek" path="res://Scripts/intro_screen.gd" id="1_vxnr6"]
+[ext_resource type="Texture2D" uid="uid://bw7arucbremrr" path="res://Assets/hacker-creates-worldwide-map-of-vulnerable-devices.png" id="2_6yaab"]
 
 [node name="IntroScreen" type="Control" unique_id=1360528829]
 layout_mode = 3
@@ -46,10 +47,12 @@ size_flags_stretch_ratio = 3.0
 [node name="WelcomeLabel" type="Label" parent="MarginContainer/HBoxContainer/CenterPanel" unique_id=586441248]
 layout_mode = 2
 
-[node name="MapPlaceholder" type="ColorRect" parent="MarginContainer/HBoxContainer/CenterPanel" unique_id=743689559]
+[node name="MapPlaceholder" type="TextureRect" parent="MarginContainer/HBoxContainer/CenterPanel" unique_id=213399770]
 custom_minimum_size = Vector2(240, 150)
 layout_mode = 2
-color = Color(0.0627451, 0.1254902, 0.08235294, 1)
+texture = ExtResource("2_6yaab")
+expand_mode = 1
+stretch_mode = 4
 
 [node name="ConnectionProgress" type="ProgressBar" parent="MarginContainer/HBoxContainer/CenterPanel" unique_id=1024044068]
 custom_minimum_size = Vector2(0, 18)
@@ -71,6 +74,7 @@ size_flags_horizontal = 3
 size_flags_vertical = 1
 size_flags_stretch_ratio = 2.0
 theme_override_colors/font_color = Color(0.39607844, 1, 0.39607844, 1)
+theme_override_font_sizes/font_size = 12
 text = "NETWORK ACTIVITY
 
 // SCANNING...

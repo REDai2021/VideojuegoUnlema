@@ -11,6 +11,7 @@ var is_typing: bool = false
 # Control de la narración
 var dialogue_started: bool = false
 var current_page: int = 0
+var esperando_inicio: bool = false
 
 # Párrafos de la misión
 var dialogue_pages: Array[String] = [
@@ -116,33 +117,42 @@ func _on_typing_finished():
 # Controlar el avance mediante el teclado
 func _unhandled_input(event):
 
+	if not (event is InputEventKey and event.is_action_pressed("ui_accept") and not event.is_echo()):
+		return
+
+	# Si la introducción terminó, comenzar el juego
+	if esperando_inicio:
+		get_tree().change_scene_to_file("res://Scenes/Mapa/Recepcion.tscn")
+		return
+
 	if not dialogue_started:
 		return
 
-	if event is InputEventKey and event.is_action_pressed("ui_accept") and not event.is_echo():
+	# Si el texto sigue escribiéndose, mostrarlo completo
+	if is_typing:
+		typing_tween.kill()
+		terminal_panel.visible_characters = -1
+		is_typing = false
 
-		# Si el texto sigue escribiéndose, mostrarlo completo
-		if is_typing:
-			typing_tween.kill()
-			terminal_panel.visible_characters = -1
-			is_typing = false
-
-		# Si ya terminó, avanzar al siguiente párrafo
-		else:
-			current_page += 1
-			_show_dialogue_page()
+	# Si ya terminó, avanzar al siguiente párrafo
+	else:
+		current_page += 1
+		_show_dialogue_page()
 
 
 # Finalizar la narración
 func _finish_dialogue():
 
 	dialogue_started = false
+	esperando_inicio = true
 
 	terminal_panel.text = """
 
 [color=#65FF65]> MISSION BRIEFING COMPLETE.[/color]
 
 [color=#65FF65]> AWAITING AGENT INSTRUCTIONS...[/color]
+
+[color=#65FF65]> PRESS SPACE TO START...[/color]
 """
 	terminal_panel.visible_characters = -1
 
