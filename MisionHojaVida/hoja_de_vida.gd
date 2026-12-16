@@ -908,6 +908,9 @@ func _obtener_puntaje_maximo() -> int:
 	return 1 + secciones.size() * 2 + 8
 
 func _finalizar_mision() -> void:
+	Global.hoja_vida_completada = true
+	Global.puntajes["hoja_vida"] = puntaje_total
+	
 	if estado_label != null:
 		estado_label.visible = false
 	if contenedor_fichas != null:

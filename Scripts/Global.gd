@@ -68,3 +68,5 @@ func efecto_hoja_vida() -> int:
 func cerrar_entrevista() -> void:
 	var total: int = puntajes["entrevista"] + bonus_mision1() + efecto_hoja_vida()
 	sospecha = 0 if total >= 7 else 20
+	
+var hoja_vida_completada: bool = false

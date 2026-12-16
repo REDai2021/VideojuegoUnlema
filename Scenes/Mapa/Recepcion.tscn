@@ -91,7 +91,7 @@ visible = false
 [node name="NPC_recepcionista" parent="." unique_id=1619910398 instance=ExtResource("6_muqwq")]
 position = Vector2(-46.399998, 85.6)
 nombre_npc = "Recepcionista"
-dialogos = Array[String](["Bienvenido a Vertex Solutions.", "La empresa cuenta actualmente con una oportunidad laboral disponible."])
+dialogos = Array[String](["Bienvenido a Vertex Solutions.", "La empresa cuenta actualmente con una oportunidad laboral disponible.", "En la esquina superior derecha encontraras un escritorio donde podrás llenar tu hoja de vida. Por favor, dilgenciala y vuelve a hablar conmigo."])
 
 [node name="Puerta" parent="." unique_id=1684389437 instance=ExtResource("7_jfcxx")]
 position = Vector2(71.2, 127.600006)

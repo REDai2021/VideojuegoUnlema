@@ -294,7 +294,16 @@ func _on_npc_iniciar_conversacion(npc) -> void:
 		return
 
 	current_npc = npc
-	dialogue_lines = npc.dialogos
+
+	if npc.nombre_npc == "Recepcionista" and Global.hoja_vida_completada:
+		dialogue_lines = [
+			"Hemos recibido tu hoja de vida. ¡Felicidades! Has completado el primer paso para comenzar a trabajar en Vertex Solutions.",
+			"Para continuar con tu proceso de selección, por favor, dirígete a la oficina.",
+			"Allí podrás realizar la entrevista laboral. ¡Muchos éxitos!"
+	]
+	else:
+		dialogue_lines = npc.dialogos.duplicate()
+
 	dialogue_index = 0
 
 	if dialogue_lines.is_empty():
