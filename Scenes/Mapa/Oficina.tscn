@@ -2,8 +2,9 @@
 
 [ext_resource type="Script" uid="uid://s13uuh2a5xr8" path="res://Scripts/sala.gd" id="1_nfwbf"]
 [ext_resource type="Texture2D" uid="uid://dd6d0pl6w1dt5" path="res://Assets/Entorno/tilesets/tilesetBases.png" id="2_b5lkn"]
+[ext_resource type="PackedScene" uid="uid://dkaspvkg0ucxw" path="res://Scenes/Interfaz/MinijuegoRespiracion.tscn" id="2_hppxq"]
 [ext_resource type="PackedScene" uid="uid://bfusjjvmogk41" path="res://Scenes/player.tscn" id="3_b5lkn"]
-[ext_resource type="TileSet" uid="uid://c2ogeg7qty3ys" path="res://Assets/Entorno/tilesets/tilebase.tres" id="3_q55ij"]
+[ext_resource type="TileSet" uid="uid://c2ogeg7qty3ys" path="res://Assets/Entorno/tilesets/TileBase.tres" id="3_q55ij"]
 [ext_resource type="PackedScene" uid="uid://bgyy8ls1ll46a" path="res://Scenes/Interfaz/Libreta.tscn" id="4_q55ij"]
 [ext_resource type="PackedScene" uid="uid://bogv2v70l3xg" path="res://Scenes/Interfaz/BarraSospecha.tscn" id="5_hppxq"]
 [ext_resource type="PackedScene" uid="uid://u3uohamsx4y" path="res://Scenes/Mapa/Puerta.tscn" id="6_42y81"]
@@ -49,6 +50,7 @@ size = Vector2(32, 65.29999)
 [node name="Oficina" type="Node2D" unique_id=363228480]
 scale = Vector2(2.5, 2.5)
 script = ExtResource("1_nfwbf")
+minijuego_respira_escena = ExtResource("2_hppxq")
 
 [node name="spawn" type="Marker2D" parent="." unique_id=799153419]
 position = Vector2(183.99997, 165.2)

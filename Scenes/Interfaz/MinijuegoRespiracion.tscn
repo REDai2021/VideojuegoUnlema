@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://dkaspvkg0ucxw"]
+
+[ext_resource type="Script" uid="uid://bxd0s0t562vq3" path="res://Scripts/MinijuegoRespiracion.gd" id="1_grets"]
+[ext_resource type="Script" uid="uid://c4qq6dbvb6yyh" path="res://Scripts/Circulo.gd" id="1_uvtal"]
+
+[node name="MinijuegoRespiracion" type="CanvasLayer" unique_id=2025313680]
+script = ExtResource("1_grets")
+
+[node name="BreathingPanel" type="Control" parent="." unique_id=1836373709]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="BreathingPanel" unique_id=2076049389]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="BreathingPanel/CenterContainer" unique_id=959947371]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TituloLabel" type="Label" parent="BreathingPanel/CenterContainer/VBoxContainer" unique_id=2084271415]
+layout_mode = 2
+
+[node name="InstruccionLabel" type="Label" parent="BreathingPanel/CenterContainer/VBoxContainer" unique_id=258538800]
+layout_mode = 2
+
+[node name="ZonaJuego" type="Control" parent="BreathingPanel/CenterContainer/VBoxContainer" unique_id=782420728]
+custom_minimum_size = Vector2(400, 150)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+
+[node name="CirculoObjetivo" type="Control" parent="BreathingPanel/CenterContainer/VBoxContainer/ZonaJuego" unique_id=2120121599]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -100.0
+offset_right = 100.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_uvtal")
+radio = 75.0
+color = Color(0.83137256, 0.6862745, 0.21568628, 1)
+
+[node name="CirculoCreciente" type="Control" parent="BreathingPanel/CenterContainer/VBoxContainer/ZonaJuego" unique_id=1405601765]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -100.0
+offset_right = 100.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_uvtal")
+color = Color(0.14509805, 0.24705882, 0.80784315, 1)
+creciendo = true
+
+[node name="ProgresoLabel" type="Label" parent="BreathingPanel/CenterContainer/VBoxContainer" unique_id=112509784]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="ResultadoLabel" type="Label" parent="BreathingPanel/CenterContainer/VBoxContainer" unique_id=2080080577]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+horizontal_alignment = 1
+autowrap_mode = 2

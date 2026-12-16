@@ -199,3 +199,9 @@ func mostrar_retroalimentacion(mensaje: String) -> void:
 
 func _on_respirar_button_pressed() -> void:
 	iniciar_minijuego_respiracion.emit()
+
+func actualizar_boton_respirar(disponible: bool) -> void:
+	if disponible:
+		respirar_button.show()
+	else:
+		respirar_button.hide()
