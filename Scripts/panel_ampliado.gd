@@ -55,7 +55,6 @@ var zonas: Dictionary = {}      # nombre de la zona -> TextureButton
 var info: Dictionary = {}       # nombre de la zona -> dato del JSON
 var elegida: String = ""
 var tipo_actual: String = ""    # "cartel", "folleto" o "noticia"
-var anuncio: Label              # cartel de "Misión completada"
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -67,7 +66,6 @@ func _ready() -> void:
 	datos = JSON.parse_string(f.get_as_text())
 	_preparar_botones()
 	_crear_material_brillo()
-	_crear_anuncio()
 
 
 func _crear_material_brillo() -> void:
@@ -186,46 +184,6 @@ func cerrar_panel() -> void:
 	visible = false
 	get_tree().paused = false
 	panel_cerrado.emit()
-	_revisar_mision_1()
-
-func _revisar_mision_1() -> void:
-	if Libreta.mision_1_cerrada or not Libreta.mision_1_lista():
-		return
-	Libreta.cerrar_mision_1()
-	_mostrar_anuncio("Misión completada, buen trabajo")
-
-func _crear_anuncio() -> void:
-	anuncio = Label.new()
-	anuncio.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
-	anuncio.offset_top = 40
-	anuncio.offset_bottom = 70
-	anuncio.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	anuncio.add_theme_font_size_override("font_size", 16)
-	anuncio.add_theme_color_override("font_outline_color", Color.BLACK)
-	anuncio.add_theme_constant_override("outline_size", 6)
-	anuncio.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	anuncio.visible = false
-	add_child(anuncio)
-
-func _mostrar_anuncio(msg: String) -> void:
-	# El panel está oculto pero sigue siendo CanvasLayer: los hijos se dibujan
-	# solo si el layer es visible, así que lo mostramos sin el resto.
-	anuncio.text = msg
-	anuncio.modulate.a = 1.0
-	anuncio.visible = true
-	visible = true
-	for n in [$Oscuro, contenedor, $CajaTexto, cerrar, ayuda]:
-		n.visible = false
-	var tw := create_tween()
-	tw.tween_interval(2.0)
-	tw.tween_property(anuncio, "modulate:a", 0.0, 0.6)
-	tw.tween_callback(_fin_anuncio)
-
-func _fin_anuncio() -> void:
-	anuncio.visible = false
-	for n in [$Oscuro, contenedor, $CajaTexto, cerrar, ayuda]:
-		n.visible = true
-	visible = false
 
 func _unhandled_input(event: InputEvent) -> void:
 	if OS.is_debug_build() and event is InputEventKey and event.pressed and not event.is_echo() and event.keycode == KEY_O:

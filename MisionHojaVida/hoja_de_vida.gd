@@ -1022,7 +1022,7 @@ class FichaArrastrable:
 		if _estilo_arrastre != null:
 			add_theme_stylebox_override("normal", _estilo_arrastre)
 
-		var raiz: Control = get_tree().current_scene as Control
+		var raiz: Node = get_canvas_layer_node()
 		if raiz == null:
 			return
 
