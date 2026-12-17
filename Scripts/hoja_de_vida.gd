@@ -448,31 +448,10 @@ func _buscar_nodo_jugador() -> Node:
 func _sincronizar_foto_desde_player() -> void:
 	if foto_perfil_rect == null:
 		return
-
-	var obj_jugador: Node = _buscar_nodo_jugador()
-	if obj_jugador != null:
-		var anim_sprite := obj_jugador.get_node_or_null("AnimatedSprite2D") as AnimatedSprite2D
-		if anim_sprite == null:
-			anim_sprite = obj_jugador.find_child("*AnimatedSprite2D*", true, false) as AnimatedSprite2D
-
-		if anim_sprite != null and anim_sprite.sprite_frames != null:
-			var anim_a_usar: StringName = nombre_animacion_perfil
-			if not anim_sprite.sprite_frames.has_animation(anim_a_usar):
-				anim_a_usar = anim_sprite.animation
-			if anim_sprite.sprite_frames.has_animation(anim_a_usar) and anim_sprite.sprite_frames.get_frame_count(anim_a_usar) > 0:
-				foto_perfil_rect.texture = anim_sprite.sprite_frames.get_frame_texture(anim_a_usar, 0)
-				return
-
-		var sprite_2d := obj_jugador.get_node_or_null("Sprite2D") as Sprite2D
-		if sprite_2d == null:
-			sprite_2d = obj_jugador.find_child("*Sprite2D*", true, false) as Sprite2D
-
-		if sprite_2d != null and sprite_2d.texture != null:
-			foto_perfil_rect.texture = sprite_2d.texture
-			return
-
-	if textura_respaldo_perfil != null:
-		foto_perfil_rect.texture = textura_respaldo_perfil
+	if foto_perfil_rect.has_method("actualizar_foto"):
+		foto_perfil_rect.call("actualizar_foto")
+	else:
+		foto_perfil_rect.texture = Global.obtener_foto_perfil()
 
 func _resetear_cuadros_idiomas() -> void:
 	for cuadro in cuadros_idioma_fila_1:
@@ -910,7 +889,7 @@ func _obtener_puntaje_maximo() -> int:
 func _finalizar_mision() -> void:
 	Global.hoja_vida_completada = true
 	Global.puntajes["hoja_vida"] = puntaje_total
-	
+
 	if estado_label != null:
 		estado_label.visible = false
 	if contenedor_fichas != null:

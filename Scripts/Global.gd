@@ -6,12 +6,14 @@ signal pista_agregada(pista)
 signal libreta_cambiada
 
 const MAX_PISTAS := 5
+const FOTO_SHERLOCK := preload("res://Assets/Characters/npcs/Sherlock.png")
+const FOTO_SOMBRERERO := preload("res://Assets/Characters/npcs/Sombrero.png")
 
 var nombre_jugador := ""
-var personaje_elegido := ""  
+var personaje_elegido := ""
 var libreta_abierta := false
 var puntajes := {
-	"datos_mision1": 0,   
+	"datos_mision1": 0,
 	"hoja_vida": 0,
 	"entrevista": 0,
 }
@@ -25,12 +27,15 @@ var sospecha: int = 0:
 		if sospecha >= 100:
 			descubierto.emit()
 
-	
 var hoja_vida_completada: bool = false
 var hablo_recepcionista: bool = false
 var escucho_entrega: bool = false
 
-
+func obtener_foto_perfil() -> Texture2D:
+	var elegido := personaje_elegido.strip_edges().to_lower()
+	if elegido == "creative" or "creativ" in elegido or "sombrer" in elegido:
+		return FOTO_SOMBRERERO
+	return FOTO_SHERLOCK
 
 func subir_sospecha(cantidad: int) -> void:
 	var c := float(cantidad)

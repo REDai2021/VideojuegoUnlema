@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://brawkq8witlrc"]
 
 [ext_resource type="Script" uid="uid://cmcabxtpe1qel" path="res://Scripts/character_setup.gd" id="1_2ksni"]
+[ext_resource type="Texture2D" uid="uid://bjuoutv2ru4y6" path="res://Assets/Interfaz/fondo_menu.jpeg" id="2_xb3vt"]
 
 [node name="CharacterSetup" type="Control" unique_id=1569568387]
 layout_mode = 3
@@ -10,6 +11,14 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_2ksni")
+
+[node name="Fondo_character_setup" type="TextureRect" parent="." unique_id=1310826125]
+modulate = Color(1, 1, 1, 0.6627451)
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 364.0
+texture = ExtResource("2_xb3vt")
+expand_mode = 1
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=251965428]
 layout_mode = 1

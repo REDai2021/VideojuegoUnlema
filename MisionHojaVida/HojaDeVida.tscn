@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://ba4yyrom5jpnk" path="res://MisionHojaVida/HojaDeVida_1.png" id="1_7sn81"]
 [ext_resource type="Script" uid="uid://cf15ke0gr6nfh" path="res://Scripts/hoja_de_vida.gd" id="1_ewjhh"]
-[ext_resource type="Texture2D" uid="uid://8cff3sf8rxje" path="res://MisionHojaVida/fotoperfil1.png" id="3_xwgfj"]
+[ext_resource type="Script" uid="uid://btnnkwhnw7io2" path="res://MisionHojaVida/foto_perfil_rect.gd" id="4_ypyas"]
 
 [node name="Control" type="Control" unique_id=1286774016]
 layout_mode = 3
@@ -291,5 +291,6 @@ offset_left = 3.0
 offset_top = 36.0
 offset_right = 75.0
 offset_bottom = 108.0
-texture = ExtResource("3_xwgfj")
 expand_mode = 1
+flip_h = true
+script = ExtResource("4_ypyas")
