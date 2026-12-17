@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://d3lmew3h56na3"]
 
-[ext_resource type="Texture2D" uid="uid://cykgvjxfgoolh" path="res://icon.svg" id="1_28flt"]
 [ext_resource type="Script" uid="uid://bj3o4md0fe4wk" path="res://Scripts/main_menu.gd" id="1_48xlc"]
+[ext_resource type="Texture2D" uid="uid://bjuoutv2ru4y6" path="res://Assets/Interfaz/fondo_menu.jpeg" id="2_1ehe0"]
+[ext_resource type="Texture2D" uid="uid://6yohfeweqgqf" path="res://Logo_juego_preliminar.jpeg" id="2_48xlc"]
 
 [node name="MainMenu" type="Control" unique_id=1134867910]
 layout_mode = 3
@@ -12,11 +13,23 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_48xlc")
 
+[node name="FondoMenu" type="TextureRect" parent="." unique_id=236881536]
+modulate = Color(1, 1, 1, 0.6627451)
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+texture = ExtResource("2_1ehe0")
+expand_mode = 1
+
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=148047645]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 170.0
+offset_top = 44.0
+offset_right = -170.0
+offset_bottom = -6.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -27,7 +40,7 @@ theme_override_constants/separation = 20
 [node name="Logo" type="TextureRect" parent="CenterContainer/VBoxContainer" unique_id=195290727]
 custom_minimum_size = Vector2(300, 150)
 layout_mode = 2
-texture = ExtResource("1_28flt")
+texture = ExtResource("2_48xlc")
 expand_mode = 1
 stretch_mode = 5
 
@@ -40,6 +53,15 @@ text = "Juega ya"
 custom_minimum_size = Vector2(250, 60)
 layout_mode = 2
 text = "Instrucciones"
+
+[node name="NombreJuego" type="Label" parent="." unique_id=1916675971]
+layout_mode = 0
+offset_left = 222.0
+offset_top = 14.0
+offset_right = 411.0
+offset_bottom = 37.0
+text = "Misión Camello"
+horizontal_alignment = 1
 
 [connection signal="pressed" from="CenterContainer/VBoxContainer/PLayButton" to="." method="_on_play_button_pressed"]
 [connection signal="pressed" from="CenterContainer/VBoxContainer/InstructionsButton" to="." method="_on_instructions_button_pressed"]

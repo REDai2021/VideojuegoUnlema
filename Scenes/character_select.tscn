@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dwgaxpo47v5iy"]
 
 [ext_resource type="Script" uid="uid://3xgttqhiq8c5" path="res://Scripts/character_select.gd" id="1_o8raw"]
+[ext_resource type="Texture2D" uid="uid://bjuoutv2ru4y6" path="res://Assets/Interfaz/fondo_menu.jpeg" id="2_4yuuj"]
 [ext_resource type="Texture2D" uid="uid://csr0yyc57hhg2" path="res://Assets/Characters/npcs/Sombrero.png" id="2_wqg5r"]
 [ext_resource type="Texture2D" uid="uid://ofljbiawne74" path="res://Assets/Characters/npcs/Sherlock.png" id="3_4yuuj"]
 
@@ -12,6 +13,14 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_o8raw")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=595499340]
+modulate = Color(1, 1, 1, 0.6627451)
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+texture = ExtResource("2_4yuuj")
+expand_mode = 1
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=61731330]
 layout_mode = 1
