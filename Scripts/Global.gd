@@ -27,7 +27,7 @@ var sospecha: int = 0:
 
 func subir_sospecha(cantidad: int) -> void:
 	var c := float(cantidad)
-	if personaje_elegido == "estratega" and cantidad > 0:
+	if personaje_elegido == "strategist" and cantidad > 0:
 		c *= 1.1
 	sospecha += roundi(c)
 

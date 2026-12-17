@@ -16,8 +16,10 @@ func _on_back_button_pressed():
 
 func _on_character_1_button_pressed():
 	Global.personaje_elegido = "creative"
+	print("Seleccionado -> Global.personaje_elegido: ", Global.personaje_elegido)
 	get_tree().change_scene_to_file("res://Scenes/character_setup.tscn")
 
 func _on_character_2_button_pressed():
 	Global.personaje_elegido = "strategist"
+	print("Seleccionado -> Global.personaje_elegido: ", Global.personaje_elegido)
 	get_tree().change_scene_to_file("res://Scenes/character_setup.tscn")

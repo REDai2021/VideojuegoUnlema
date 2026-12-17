@@ -18,13 +18,24 @@ var direccion_str := "abajo"
 
 # Control
 var bloqueado := false
-var skin := "1"
+var skin: String = ""
 
 func _ready():
 	posicion_inicio = spawn.global_position
-	
-	
-	
+	aplicar_apariencia_desde_global()
+	actualizar_animacion()
+
+func aplicar_apariencia_desde_global() -> void:
+	print("Skin asignado a Player: ", skin)
+	match Global.personaje_elegido:
+		"creative":
+			print("entró a creative")
+			skin = "2"
+		"strategist":
+			print("entro a strategist")
+			skin = "1"
+	print("Skin asignado a Player: ", skin)
+
 func actualizar_animacion():
 	var nombre := ""
 	if se_mueve:
