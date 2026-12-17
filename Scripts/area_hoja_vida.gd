@@ -1,6 +1,7 @@
 extends Area2D
 
 const HOJA := preload("res://MisionHojaVida/HojaDeVida.tscn")
+const RECUADRO := preload("res://recuadro_puntos.gd")
 
 @onready var aviso: Label = $Aviso
 
@@ -21,7 +22,7 @@ func _ready() -> void:
 func _on_body_entered(body: Node) -> void:
 	if body is Player:
 		jugador_cerca = true
-		aviso.show()
+		aviso.visible = puede_abrir()
 
 
 func _on_body_exited(body: Node) -> void:
@@ -34,16 +35,33 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not event.is_action_pressed("interact"):
 		return
 
-	print("E presionada. Cerca: ", jugador_cerca, " | Pausa: ", get_tree().paused, " | Libreta: ", Global.libreta_abierta)
-
 	if capa == null:
-		if jugador_cerca and not get_tree().paused and not Global.libreta_abierta:
+		if jugador_cerca and puede_abrir() and not get_tree().paused and not Global.libreta_abierta:
 			get_viewport().set_input_as_handled()
-			abrir()
-			print("Hoja de vida abierta")
+			mostrar_datos()
 	elif juego.anuncio_final.visible:
 		get_viewport().set_input_as_handled()
 		cerrar()
+
+
+# Solo después de hablar con la recepcionista y antes de completarla.
+func puede_abrir() -> bool:
+	return Global.hablo_recepcionista and not Global.hoja_vida_completada
+
+
+func mostrar_datos() -> void:
+	# La primera vez cierra la libreta y calcula sus puntos.
+	var resumen := Libreta.entregar_hoja_de_vida(0, 0)
+	resumen["titulo"] = "Puntos extra que obtuviste"
+	resumen["solo_libreta"] = true
+	resumen["detalle_libreta"] = resumen["detalle_libreta"].filter(
+		func(d): return d["valor"] > 0)
+
+	var recuadro = RECUADRO.new()
+	add_child(recuadro)
+	recuadro.cerrado.connect(abrir)
+	recuadro.mostrar(resumen)
+	get_tree().paused = true
 
 
 func abrir() -> void:
@@ -69,4 +87,5 @@ func cerrar() -> void:
 	capa.queue_free()
 	capa = null
 	juego = null
+	aviso.hide()
 	get_tree().paused = false

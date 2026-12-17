@@ -11,7 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://u3uohamsx4y" path="res://Scenes/Mapa/Puerta.tscn" id="7_jfcxx"]
 [ext_resource type="PackedScene" uid="uid://bq1tamcbv542g" path="res://Scenes/Interfaz/PanelAmpliado.tscn" id="8_cntxs"]
 [ext_resource type="PackedScene" uid="uid://dvl83gbj4nqpr" path="res://Scenes/interactuable.tscn" id="10_v8jmr"]
-[ext_resource type="Script" uid="uid://dushedulcyrio" path="res://Scenes/Mapa/area_hoja_vida.gd" id="11_6tt4v"]
+[ext_resource type="Script" uid="uid://dushedulcyrio" path="res://Scripts/area_hoja_vida.gd" id="11_6tt4v"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_v8jmr"]
 texture = ExtResource("3_ft5ts")

@@ -28,7 +28,7 @@ var sospecha: int = 0:
 	
 var hoja_vida_completada: bool = false
 var hablo_recepcionista: bool = false
-
+var escucho_entrega: bool = false
 
 
 

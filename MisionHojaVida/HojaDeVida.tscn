@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bsth5p41bodwx"]
 
 [ext_resource type="Texture2D" uid="uid://ba4yyrom5jpnk" path="res://MisionHojaVida/HojaDeVida_1.png" id="1_7sn81"]
-[ext_resource type="Script" uid="uid://cf15ke0gr6nfh" path="res://MisionHojaVida/hoja_de_vida.gd" id="1_ewjhh"]
+[ext_resource type="Script" uid="uid://cf15ke0gr6nfh" path="res://Scripts/hoja_de_vida.gd" id="1_ewjhh"]
 [ext_resource type="Texture2D" uid="uid://8cff3sf8rxje" path="res://MisionHojaVida/fotoperfil1.png" id="3_xwgfj"]
 
 [node name="Control" type="Control" unique_id=1286774016]

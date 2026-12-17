@@ -385,7 +385,13 @@ func finalizar_dialogo() -> void:
 	current_npc = null
 
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("interact") and dialogue_active:
+	if not dialogue_active:
+		return
+	var clic: bool = event is InputEventMouseButton and event.pressed \
+			and event.button_index == MOUSE_BUTTON_LEFT \
+			and current_npc != null and current_npc.nombre_npc == "Recepcionista"
+
+	if event.is_action_pressed("interact") or clic:
 		avanzar_dialogo()
 		get_viewport().set_input_as_handled()
 
