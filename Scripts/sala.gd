@@ -293,22 +293,26 @@ func _on_npc_iniciar_conversacion(npc) -> void:
 	if dialogue_active:
 		return
 
-	current_npc = npc
-
-	if npc.nombre_npc == "Recepcionista" and Global.hoja_vida_completada:
-		dialogue_lines = [
-			"Hemos recibido tu hoja de vida. ¡Felicidades! Has completado el primer paso para comenzar a trabajar en Vertex Solutions.",
-			"Para continuar con tu proceso de selección, por favor, dirígete a la oficina.",
-			"Allí podrás realizar la entrevista laboral. ¡Muchos éxitos!"
-	]
+	if npc.nombre_npc == "Recepcionista":
+		if Global.hoja_vida_completada:
+			dialogue_lines = [
+				"Hemos recibido tu hoja de vida. ¡Felicidades! Has completado el primer paso para comenzar a trabajar en Vertex Solutions.",
+				"Para continuar con tu proceso de selección, por favor, dirígete a la oficina.",
+				"Allí podrás realizar la entrevista laboral. ¡Muchos éxitos!"
+			]
+		elif Global.hablo_recepcionista:
+			return  # Ya dio las instrucciones y falta la hoja de vida.
+		else:
+			dialogue_lines = npc.dialogos.duplicate()
+			Global.hablo_recepcionista = true
 	else:
 		dialogue_lines = npc.dialogos.duplicate()
-
-	dialogue_index = 0
 
 	if dialogue_lines.is_empty():
 		return
 
+	current_npc = npc
+	dialogue_index = 0
 	dialogue_active = true
 
 	player_state_machine.change_to("Interactuar")
@@ -381,7 +385,13 @@ func finalizar_dialogo() -> void:
 	current_npc = null
 
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("interact") and dialogue_active:
+	if not dialogue_active:
+		return
+	var clic: bool = event is InputEventMouseButton and event.pressed \
+			and event.button_index == MOUSE_BUTTON_LEFT \
+			and current_npc != null and current_npc.nombre_npc == "Recepcionista"
+
+	if event.is_action_pressed("interact") or clic:
 		avanzar_dialogo()
 		get_viewport().set_input_as_handled()
 

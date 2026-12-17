@@ -44,18 +44,22 @@ func mostrar(r: Dictionary) -> void:
 	caja.add_theme_constant_override("separation", 4)
 	panel.add_child(caja)
 
-	caja.add_child(_titulo("Hoja de vida entregada", 14, SUAVE))
+	caja.add_child(_titulo(str(r.get("titulo", "Hoja de vida entregada")), 14, SUAVE))
 	caja.add_child(HSeparator.new())
 
 	# --- Información reunida en la libreta ---
 	caja.add_child(_titulo("Información que reuniste", 11, SUAVE, HORIZONTAL_ALIGNMENT_LEFT))
 	var detalle: Array = r.get("detalle_libreta", [])
 	if detalle.is_empty():
-		caja.add_child(_titulo("No guardaste nada en la libreta", 10, Color(TEXTO, 0.6), HORIZONTAL_ALIGNMENT_LEFT))
+		caja.add_child(_titulo("No tienes datos que den puntos", 10, Color(TEXTO, 0.6), HORIZONTAL_ALIGNMENT_LEFT))
 	for d in detalle:
 		var v := int(d["valor"])
 		caja.add_child(_fila(str(d["titulo"]), "+%d" % v if v > 0 else "0", 10, TEXTO))
 	caja.add_child(_fila("Subtotal libreta", "%d / %d" % [r["puntos_libreta"], r["max_libreta"]], 11, SUAVE))
+	if r.get("solo_libreta", false):
+		caja.add_child(_boton_continuar())
+		return
+
 	caja.add_child(HSeparator.new())
 
 	# --- Hoja de vida ---
@@ -73,12 +77,16 @@ func mostrar(r: Dictionary) -> void:
 	mensaje.add_theme_color_override("font_color", TEXTO)
 	caja.add_child(mensaje)
 
+	caja.add_child(_boton_continuar())
+
+
+func _boton_continuar() -> Button:
 	var boton := Button.new()
 	boton.text = "Continuar  (E)"
 	boton.focus_mode = Control.FOCUS_NONE
 	boton.add_theme_font_size_override("font_size", 11)
 	boton.pressed.connect(_cerrar)
-	caja.add_child(boton)
+	return boton
 
 
 func _titulo(texto: String, tam: int, color: Color, alineacion := HORIZONTAL_ALIGNMENT_CENTER) -> Label:

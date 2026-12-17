@@ -25,6 +25,13 @@ var sospecha: int = 0:
 		if sospecha >= 100:
 			descubierto.emit()
 
+	
+var hoja_vida_completada: bool = false
+var hablo_recepcionista: bool = false
+var escucho_entrega: bool = false
+
+
+
 func subir_sospecha(cantidad: int) -> void:
 	var c := float(cantidad)
 	if personaje_elegido == "strategist" and cantidad > 0:
@@ -68,5 +75,3 @@ func efecto_hoja_vida() -> int:
 func cerrar_entrevista() -> void:
 	var total: int = puntajes["entrevista"] + bonus_mision1() + efecto_hoja_vida()
 	sospecha = 0 if total >= 7 else 20
-	
-var hoja_vida_completada: bool = false
