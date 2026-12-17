@@ -18,7 +18,7 @@ func _ready():
 
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
-
+	crear_cuerpo()
 
 func _process(_delta):
 	interaction_prompt.visible = jugador_cerca != null and puede_hablar()
@@ -53,3 +53,14 @@ func _unhandled_input(event):
 			Global.escucho_entrega = true
 
 		get_viewport().set_input_as_handled()
+		
+		
+func crear_cuerpo() -> void:
+	var cuerpo := StaticBody2D.new()
+	var colision := CollisionShape2D.new()
+	var forma := RectangleShape2D.new()
+	forma.size = Vector2(16, 12)
+	colision.shape = forma
+	colision.position = Vector2(0, 8)  # A la altura de los pies.
+	cuerpo.add_child(colision)
+	add_child(cuerpo)

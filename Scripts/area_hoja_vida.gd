@@ -81,7 +81,7 @@ func abrir() -> void:
 
 	add_child(capa)
 	get_tree().paused = true
-
+	juego.anuncio_final.visibility_changed.connect(_al_terminar)
 
 func cerrar() -> void:
 	capa.queue_free()
@@ -89,3 +89,13 @@ func cerrar() -> void:
 	juego = null
 	aviso.hide()
 	get_tree().paused = false
+	
+	
+func _al_terminar() -> void:
+	if not juego.anuncio_final.visible:
+		return
+
+	await get_tree().create_timer(4.0).timeout
+
+	if capa != null:
+		cerrar()
