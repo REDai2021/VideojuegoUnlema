@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://s13uuh2a5xr8" path="res://Scripts/sala.gd" id="1_grvtj"]
 [ext_resource type="PackedScene" uid="uid://dkaspvkg0ucxw" path="res://Scenes/Interfaz/MinijuegoRespiracion.tscn" id="2_6tt4v"]
-[ext_resource type="TileSet" uid="uid://c2ogeg7qty3ys" path="res://Assets/Entorno/tilesets/TileBase.tres" id="2_jfcxx"]
+[ext_resource type="TileSet" uid="uid://c2ogeg7qty3ys" path="res://Assets/Entorno/tilesets/tilebase.tres" id="2_jfcxx"]
 [ext_resource type="Texture2D" uid="uid://chblxir7p17p8" path="res://Assets/Entorno/tilesets/tileset Objetos.png" id="3_ft5ts"]
 [ext_resource type="PackedScene" uid="uid://bfusjjvmogk41" path="res://Scenes/player.tscn" id="3_pih52"]
 [ext_resource type="PackedScene" uid="uid://bgyy8ls1ll46a" path="res://Scenes/Interfaz/Libreta.tscn" id="4_efq0k"]
@@ -29,13 +29,13 @@ texture_region_size = Vector2i(32, 32)
 0:1/0 = 0
 0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4.997303, -9.971682, 5.043148, -10.017529, 8.904133, -6.005554, 9.055695, -0.094724655, 5.900487, 3.170218, 3.788992, 3.8837175, 2.6138124, 4.050115, 4.2715454, 7.1839666, 4.3270226, 10.290547, 1.9416122, 12.121209, -2.2744617, 12.010261, -3.8832264, 9.846749, -4.1605988, 7.3503904, -2.4408855, 4.2438097, -3.7511044, 4.0352774, -5.9108295, 2.9743595, -9.017804, -0.01894474, -9.207253, -5.8918843)
 1:1/0 = 0
-1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(16, -11.1762, 16, 9.095348, 6.8788567, 9.070104, 7.0452805, 12.121209, 1.9970856, 12.010261, 1.9416122, 9.292003, -0.055473328, 9.125579, -0.13424683, 2.9870338, -1.138691, 3.0149417, -1.1411133, -10.974827)
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(16, -4.6415157, 16, 9.188309, 7.1233063, 9.074638, 6.9717484, 11.992165, 1.8944969, 11.954273, 1.8944969, 9.11253, -0.03788948, 9.11253, 0, 3.1259193, -0.98513794, 3.1259193, -1.060853, -4.693938)
 2:1/0 = 0
-2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(1.0869331, -11.063412, 0.9575348, 3.040821, 0.051757813, 3.040821, 0, 9.070704, -1.8885148, 9.084645, -2.044466, 12.072706, -7.0909357, 12.072706, -7.0909357, 9.096583, -16, 9.236528, -16, -11.122665)
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(0.91693497, -4.699298, 0.9575348, 3.040821, 0.051757813, 3.040821, 0, 9.070704, -1.8885148, 9.084645, -2.044466, 12.072706, -7.0909357, 12.072706, -7.0909357, 9.096583, -16, 9.236528, -16, -4.65345)
 3:1/0 = 0
-3:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(16, -10.124123, 16, 10.004818, 7.0456467, 10.004818, 7.0769615, 13.010961, 1.9727821, 13.042274, 1.8788395, 10.067447, -0.031312943, 10.1300745, -0.1664238, 4.2438097, -1.026618, 4.2882686, -1.0540199, -10.013173)
+3:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(16, -4.6415157, 16, 9.995737, 7.052695, 10.066441, 6.9996667, 13.142052, 1.8736482, 13.071348, 1.9620285, 10.048764, 0.0176754, 10.066441, -0.035352707, 4.0212736, -0.989851, 4.0212736, -1.060853, -4.693938)
 4:1/0 = 0
-4:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(1.0333614, -10.161388, 1.0333614, 4.180417, 0.12525558, 4.211731, 0.06262779, 10.1300745, -1.8788376, 10.192702, -1.9414673, 13.010962, -7.014332, 13.042274, -7.1395884, 9.973505, -16, 10.098761, -16, -10.004818)
+4:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(0.91693497, -4.699298, 0.9575348, 3.040821, 0.989851, 4.0566254, 0.0176754, 4.0743012, 0.053028107, 10.066441, -2.032732, 10.119468, -1.9797039, 13.000644, -7.0173426, 13.01832, -6.9643154, 10.031088, -16, 10.031088, -16, -4.65345)
 
 [sub_resource type="TileSet" id="TileSet_0kj74"]
 tile_size = Vector2i(32, 32)
@@ -56,15 +56,6 @@ minijuego_respira_escena = ExtResource("2_6tt4v")
 [node name="spawn" type="Marker2D" parent="." unique_id=799153419]
 position = Vector2(-216, 104.8)
 
-[node name="PISO" type="TileMapLayer" parent="." unique_id=1307096044]
-z_index = -10
-y_sort_enabled = true
-scale = Vector2(0.9999998, 0.9999998)
-tile_map_data = PackedByteArray("AAD5////AgABAAEAAAD5/wEAAgABAAEAAAD5/wIAAgABAAEAAAD5/wMAAgABAAEAAAD5/wQAAgABAAEAAAD5/wUAAgABAAEAAAD5/wYAAgABAAEAAAD5/wcAAgABAAEAAAD6////AgABAAEAAAD6/wAAAgABAAEAAAD6/wEAAgABAAEAAAD6/wIAAgABAAEAAAD6/wMAAgABAAEAAAD6/wQAAgABAAEAAAD6/wUAAgABAAEAAAD6/wYAAgABAAEAAAD6/wcAAgABAAEAAAD7////AgABAAEAAAD7/wAAAgABAAEAAAD7/wEAAgABAAEAAAD7/wIAAgABAAEAAAD7/wMAAgABAAEAAAD7/wQAAgABAAEAAAD7/wUAAgABAAEAAAD7/wYAAgABAAEAAAD7/wcAAgABAAEAAAD8////AgABAAEAAAD8/wAAAgABAAEAAAD8/wEAAgABAAEAAAD8/wIAAgABAAEAAAD8/wMAAgABAAEAAAD8/wQAAgABAAEAAAD8/wUAAgABAAEAAAD8/wYAAgABAAEAAAD8/wcAAgABAAEAAAD9////AgABAAEAAAD9/wAAAgABAAEAAAD9/wEAAgABAAEAAAD9/wIAAgABAAEAAAD9/wMAAgABAAEAAAD9/wQAAgABAAEAAAD9/wUAAgABAAEAAAD9/wYAAgABAAEAAAD9/wcAAgABAAEAAAD+////AgABAAEAAAD+/wAAAgABAAEAAAD+/wEAAgABAAEAAAD+/wIAAgABAAEAAAD+/wMAAgABAAEAAAD+/wQAAgABAAEAAAD+/wUAAgABAAEAAAD+/wYAAgABAAEAAAD+/wcAAgABAAEAAAD/////AgABAAEAAAD//wAAAgABAAEAAAD//wEAAgABAAEAAAD//wIAAgABAAEAAAD//wMAAgABAAEAAAD//wQAAgABAAEAAAD//wUAAgABAAEAAAD//wYAAgABAAEAAAD//wcAAgABAAEAAAAAAP//AgABAAEAAAAAAAAAAgABAAEAAAAAAAEAAgABAAEAAAAAAAIAAgABAAEAAAAAAAMAAgABAAEAAAAAAAQAAgABAAEAAAAAAAUAAgABAAEAAAAAAAYAAgABAAEAAAAAAAcAAgABAAEAAAABAP//AgABAAEAAAABAAAAAgABAAEAAAABAAEAAgABAAEAAAABAAIAAgABAAEAAAABAAMAAgABAAEAAAABAAQAAgABAAEAAAABAAUAAgABAAEAAAABAAYAAgABAAEAAAABAAcAAgABAAEAAAD5/wAAAgABAAEAAAD4////AgABAAEAAAD4/wAAAgABAAEAAAD4/wEAAgABAAEAAAD4/wIAAgABAAEAAAD4/wMAAgABAAEAAAD4/wQAAgABAAEAAAD4/wUAAgABAAEAAAD4/wYAAgABAAEAAAD4/wcAAgABAAEAAAA=")
-tile_set = ExtResource("2_jfcxx")
-y_sort_origin = -10
-rendering_quadrant_size = 32
-
 [node name="Paredes" type="TileMapLayer" parent="." unique_id=1812391653]
 z_index = -6
 y_sort_enabled = true
@@ -73,15 +64,36 @@ tile_map_data = PackedByteArray("AAAAAAcAAgABAAIAAAD4/wUAAgAAAAEAAAD4/wYAAgAAAAE
 tile_set = ExtResource("2_jfcxx")
 rendering_quadrant_size = 32
 
-[node name="muebles" type="TileMapLayer" parent="." unique_id=643531302]
+[node name="sofa" type="TileMapLayer" parent="." unique_id=643531302]
+z_as_relative = false
+y_sort_enabled = true
 scale = Vector2(0.99999976, 0.99999976)
-tile_map_data = PackedByteArray("AAD6/wUAAwABAAEAAAD7/wUAAwACAAEAAAD6/wQAAwADAAAAAAD7/wQAAwAEAAAAAAD5/wUAAwAAAAAAAGD8/wUAAwAAAAAAAFD7/wYAAwABAAAAADD6/wYAAwACAAAAADAAAAAAAwADAAEAAAABAAAAAwAEAAEAAAD9////AwAAAAEAAAD6////AwAAAAEAAAA=")
+tile_map_data = PackedByteArray("AAD6/wQAAwADAAAAAAD7/wQAAwAEAAAAAAD8/wUAAwAAAAAAAFD7/wYAAwABAAAAADD6/wYAAwACAAAAADD9////AwAAAAEAAAD6////AwAAAAEAAAD5/wUAAwAAAAAAAGA=")
 tile_set = SubResource("TileSet_0kj74")
 
 [node name="Player" parent="." unique_id=2048675681 groups=["jugador"] instance=ExtResource("3_pih52")]
-position = Vector2(-217.59998, 106.4)
+y_sort_enabled = true
+position = Vector2(-217.59996, 106.399994)
+scale = Vector2(0.99999994, 0.99999994)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=2083561538]
+
+[node name="mesa" type="TileMapLayer" parent="." unique_id=261620309]
+z_as_relative = false
+y_sort_enabled = true
+scale = Vector2(0.99999976, 0.99999976)
+tile_map_data = PackedByteArray("AAD6/wUAAwABAAEAAAD7/wUAAwACAAEAAAAAAAAAAwADAAEAAAABAAAAAwAEAAEAAAA=")
+tile_set = SubResource("TileSet_0kj74")
+
+[node name="PISO" type="TileMapLayer" parent="." unique_id=1307096044]
+z_index = -10
+y_sort_enabled = true
+position = Vector2(-2.4414061e-05, 0)
+scale = Vector2(0.99999976, 0.99999976)
+tile_map_data = PackedByteArray("AAD5////AgABAAEAAAD5/wEAAgABAAEAAAD5/wIAAgABAAEAAAD5/wMAAgABAAEAAAD5/wQAAgABAAEAAAD5/wUAAgABAAEAAAD5/wYAAgABAAEAAAD5/wcAAgABAAEAAAD6////AgABAAEAAAD6/wAAAgABAAEAAAD6/wEAAgABAAEAAAD6/wIAAgABAAEAAAD6/wMAAgABAAEAAAD6/wQAAgABAAEAAAD6/wUAAgABAAEAAAD6/wYAAgABAAEAAAD6/wcAAgABAAEAAAD7////AgABAAEAAAD7/wAAAgABAAEAAAD7/wEAAgABAAEAAAD7/wIAAgABAAEAAAD7/wMAAgABAAEAAAD7/wQAAgABAAEAAAD7/wUAAgABAAEAAAD7/wYAAgABAAEAAAD7/wcAAgABAAEAAAD8////AgABAAEAAAD8/wAAAgABAAEAAAD8/wEAAgABAAEAAAD8/wIAAgABAAEAAAD8/wMAAgABAAEAAAD8/wQAAgABAAEAAAD8/wUAAgABAAEAAAD8/wYAAgABAAEAAAD8/wcAAgABAAEAAAD9////AgABAAEAAAD9/wAAAgABAAEAAAD9/wEAAgABAAEAAAD9/wIAAgABAAEAAAD9/wMAAgABAAEAAAD9/wQAAgABAAEAAAD9/wUAAgABAAEAAAD9/wYAAgABAAEAAAD9/wcAAgABAAEAAAD+////AgABAAEAAAD+/wAAAgABAAEAAAD+/wEAAgABAAEAAAD+/wIAAgABAAEAAAD+/wMAAgABAAEAAAD+/wQAAgABAAEAAAD+/wUAAgABAAEAAAD+/wYAAgABAAEAAAD+/wcAAgABAAEAAAD/////AgABAAEAAAD//wAAAgABAAEAAAD//wEAAgABAAEAAAD//wIAAgABAAEAAAD//wMAAgABAAEAAAD//wQAAgABAAEAAAD//wUAAgABAAEAAAD//wYAAgABAAEAAAD//wcAAgABAAEAAAAAAP//AgABAAEAAAAAAAAAAgABAAEAAAAAAAEAAgABAAEAAAAAAAIAAgABAAEAAAAAAAMAAgABAAEAAAAAAAQAAgABAAEAAAAAAAUAAgABAAEAAAAAAAYAAgABAAEAAAAAAAcAAgABAAEAAAABAP//AgABAAEAAAABAAAAAgABAAEAAAABAAEAAgABAAEAAAABAAIAAgABAAEAAAABAAMAAgABAAEAAAABAAQAAgABAAEAAAABAAUAAgABAAEAAAABAAYAAgABAAEAAAABAAcAAgABAAEAAAD5/wAAAgABAAEAAAD4////AgABAAEAAAD4/wAAAgABAAEAAAD4/wEAAgABAAEAAAD4/wIAAgABAAEAAAD4/wMAAgABAAEAAAD4/wQAAgABAAEAAAD4/wUAAgABAAEAAAD4/wYAAgABAAEAAAD4/wcAAgABAAEAAAA=")
+tile_set = ExtResource("2_jfcxx")
+y_sort_origin = -10
+rendering_quadrant_size = 32
 
 [node name="Libreta" parent="." unique_id=1231893705 instance=ExtResource("4_efq0k")]
 visible = false
@@ -177,16 +189,15 @@ tipo = "cartel"
 punto_id = "carteles"
 
 [node name="AreaHojaVida" type="Area2D" parent="." unique_id=1795905617]
-position = Vector2(26.399979, 173.19998)
+position = Vector2(30.8, 24.000015)
 script = ExtResource("11_6tt4v")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AreaHojaVida" unique_id=1485007628]
-position = Vector2(4.400021, -158.79996)
+position = Vector2(-2, -8.400024)
 shape = SubResource("CircleShape2D_0kj74")
 
-[node name="Aviso" type="Label" parent="AreaHojaVida" unique_id=503168020]
+[node name="Aviso" type="Label" parent="AreaHojaVida" unique_id=308722152]
 offset_right = 40.0
 offset_bottom = 23.0
-text = "[E]"
 
 [editable path="Puerta"]
