@@ -4,12 +4,12 @@ extends Control
 const CHARACTERS = {
 	"creative": {
 		"name": "El creativo",
-		"image": "res://Assets/Characters/Creative.jpg"
+		"image": "res://Assets/Characters/npcs/Sombrero.png"
 	},
 	
 	"strategist": {
 		"name": "El estratega",
-		"image": "res://icon.svg"
+		"image": "res://Assets/Characters/npcs/Sherlock.png"
 	}
 }
 

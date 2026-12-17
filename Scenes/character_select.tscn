@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://dwgaxpo47v5iy"]
 
 [ext_resource type="Script" uid="uid://3xgttqhiq8c5" path="res://Scripts/character_select.gd" id="1_o8raw"]
-[ext_resource type="Texture2D" uid="uid://cykgvjxfgoolh" path="res://icon.svg" id="1_uelh3"]
-[ext_resource type="Texture2D" uid="uid://csylsfvmukchp" path="res://Assets/Characters/Creative.jpg" id="2_wqg5r"]
+[ext_resource type="Texture2D" uid="uid://csr0yyc57hhg2" path="res://Assets/Characters/npcs/Sombrero.png" id="2_wqg5r"]
+[ext_resource type="Texture2D" uid="uid://ofljbiawne74" path="res://Assets/Characters/npcs/Sherlock.png" id="3_4yuuj"]
 
 [node name="CharacterSelect" type="Control" unique_id=2102368479]
 layout_mode = 3
@@ -49,9 +49,10 @@ expand_icon = true
 custom_minimum_size = Vector2(128, 128)
 layout_mode = 2
 text = "El estratega"
-icon = ExtResource("1_uelh3")
+icon = ExtResource("3_4yuuj")
 icon_alignment = 1
 vertical_icon_alignment = 2
+expand_icon = true
 
 [node name="BackButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1205153959]
 layout_mode = 2
