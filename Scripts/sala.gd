@@ -49,16 +49,16 @@ var preguntas: Array[Dictionary] = [
 		"opciones": [
 			{"texto": "Aunque todavía no cuento con experiencia laboral formal, durante mi formación adquirí conocimientos y desarrollé habilidades que puedo aplicar en este cargo. Tengo iniciativa, disposición para aprender y motivación para asumir responsabilidades y crecer profesionalmente.",
 			"valor": 2,
-			"retroalimentacion": "Retroalimentación A"},
+			"retroalimentacion": "¡Elegiste la mejor opción! Reconociste los conocimientos y las habilidades adquiridas durante tu formación, además de demostrar iniciativa y disposición para aprender. Recuerda que la falta de experiencia laboral no impide destacar tu potencial y tus capacidades."},
 			{"texto": "Durante mi formación académica tuve la oportunidad de realizar diferentes actividades y trabajos en equipo que me permitieron desarrollar habilidades de comunicación, organización y cumplimiento de responsabilidades.",
 			"valor": 1,
-			"retroalimentacion": "Retroalimentación B"},
+			"retroalimentacion": "Elegiste una buena opción. Destacaste habilidades importantes desarrolladas durante tu formación académica, como la comunicación, la organización y el trabajo en equipo. Para mejorar, explica cómo estas competencias pueden contribuir al desempeño del cargo."},
 			{"texto": "Considero que mi formación profesional me ha brindado herramientas suficientes para comenzar a desempeñarme en el campo laboral. Además, tengo interés en conocer cómo funcionan los procesos dentro de una organización.",
 			"valor": 1,
-			"retroalimentacion": "Retroalimentación C"},
+			"retroalimentacion": "Elegiste una buena opción. Demostraste confianza en los conocimientos adquiridos durante tu formación e interés por aprender sobre el entorno laboral. Podrías fortalecer tu respuesta mencionando habilidades específicas que puedas aportar a la organización."},
 			{"texto": "Aunque no tengo experiencia laboral, considero que puedo desempeñarme bien porque aprendí varios conceptos durante la carrera. Espero que las actividades del cargo no sean demasiado diferentes de lo que estudié.",
 			"valor": 0,
-			"retroalimentacion": "Retroalimentación D"}
+			"retroalimentacion": "Tu respuesta reconoce los conocimientos adquiridos durante tu formación, pero expresiones como «espero que las actividades del cargo no sean demasiado diferentes» pueden transmitir inseguridad. Procura mostrar mayor confianza en tus capacidades y disposición para afrontar nuevos desafíos."}
 		]
 		
 	},
